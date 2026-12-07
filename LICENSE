@@ -1,0 +1,17 @@
+SEM-view and Scanning with Electrons
+
+Copyright © 2026 Roberto dos Reis. All rights reserved.
+This covers the software (source code), the documentation and guides, and the images and videos in this
+repository.
+
+No license is granted at this time. Until a license is stated in this file:
+- You may view this repository and use the public exhibit (https://advanced-em.github.io/SEM-view/), as
+  allowed by the terms of the services that host them.
+- Copying, modifying, redistributing or commercial use of the code, documentation, images or videos
+  requires written permission from the copyright holder.
+
+Third-party components keep their own licenses (for example three.js, Pyodide, CodeMirror, and the npm and
+Python packages listed in tools/semview-mcp/package.json, hf/worker/package.json and
+tools/semview-py/pyproject.toml).
+
+Contact: open an issue at https://github.com/Advanced-EM/SEM-view/issues

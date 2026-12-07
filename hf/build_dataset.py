@@ -68,6 +68,8 @@ sees the image, while the simulator logs the true alignment quality at every mom
 · experience: {", ".join(f"{k} ({v})" for k, v in by_e.most_common()) or "-"} · aligned at the end: {ok}/{len(sess_rows)}
 · built {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}{f" · {rejected} files rejected by validation" if rejected else ""}
 
+Exhibit and dataset tooling: Copyright © 2026 Roberto dos Reis. All rights reserved.
+
 ## Configs
 
 ```python

@@ -86,3 +86,9 @@ The same checks run on every push and pull request (`.github/workflows/tests.yml
 | `js/main.js` | State, controls, wiring, loop |
 | `tools/semview-py/`, `tools/semview-mcp/`, `tools/headless.mjs` | Python package, MCP server, headless runner |
 | `hf/`, `tools/analysis/` | Hugging Face dataset builder and session collector; session summaries and a sample session |
+
+## License
+
+Copyright © 2026 Roberto dos Reis. All rights reserved.
+
+No license is granted at this time. See [LICENSE](LICENSE).
