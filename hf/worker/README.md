@@ -28,6 +28,25 @@ Open that URL. It should show `"dry_run": false`. Then set `url: '<that URL>/sub
 also holds a rate limit of 10 sessions per minute per visitor, keyed on a daily salted hash, and nothing is
 stored. The free plan allows 100,000 requests per day.
 
+## Mailing list
+
+*Subscribe for news* in the exhibit posts `{ email, name, institution, role }` to `POST /subscribe`. SEM-view keeps its
+own list, separate from TEM-view's: one record per address in the `SUBSCRIBERS` KV namespace (name and role required,
+institution optional, a honeypot field for bots, same origin check and rate limit as `/submit`). Set it up once:
+
+```bash
+npx wrangler kv namespace create SUBSCRIBERS
+```
+
+Uncomment the `[[kv_namespaces]]` block at the end of `wrangler.toml`, paste the id it printed, and `npx wrangler deploy`.
+The status page (`GET /`) then shows `"mailing_list": true`; until then `/subscribe` answers 503.
+
+Export the list as CSV (it holds personal data: keep it private; `subscribers*.csv` is git-ignored):
+
+```bash
+node export-subscribers.mjs > subscribers.csv
+```
+
 ## Test
 
 ```bash

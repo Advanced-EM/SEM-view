@@ -29,3 +29,21 @@ globalThis.fetch = async () => new Response('nope', { status: 403 });
 ok((await post(sample)).status === 502, 'hub failure reported');
 r = await worker.fetch(new Request('https://x.workers.dev/'), env);
 ok((await r.json()).dry_run === false, 'status page');
+
+// mailing list
+const kv = new Map(), kvEnv = { ...env, SUBSCRIBERS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => void kv.set(k, v) } };
+const sub = (body, e = kvEnv, origin = 'http://localhost:8768') => worker.fetch(new Request('https://x.workers.dev/subscribe', { method: 'POST', body: JSON.stringify(body), headers: { origin } }), e);
+const who = { name: 'Ada Lovelace', institution: 'Example University', role: 'Faculty' };
+r = await sub({ email: ' Ada@Example.org ', ...who, source: 'sem-view' });
+const rec = JSON.parse(kv.get('email:ada@example.org') ?? '{}');
+ok(r.status === 200 && rec.email === 'ada@example.org' && rec.name === 'Ada Lovelace' && rec.institution === 'Example University' && rec.role === 'faculty' && rec.source === 'sem-view', 'subscribe stores address, name, institution, role and source');
+ok((await sub({ email: 'b@example.org', name: 'B', role: 'hobbyist' })).status === 200, 'institution is optional');
+ok((await sub({ email: 'c@example.org', role: 'student' })).status === 422, 'name is required');
+ok((await sub({ email: 'd@example.org', name: 'D', role: 'astronaut' })).status === 422, 'role must be one of the four');
+ok((await (await sub({ email: 'ada@example.org', ...who })).json()).already === true, 'second subscribe is acknowledged, not duplicated');
+ok((await sub({ email: 'not-an-email', ...who })).status === 422, 'bad address rejected');
+r = await sub({ email: 'bot@example.org', ...who, website: 'http://spam' });
+ok(r.status === 200 && !kv.has('email:bot@example.org'), 'honeypot: bots get ok but nothing is stored');
+ok((await sub({ email: 'x@example.org' }, kvEnv, 'https://evil.example')).status === 403, 'subscribe from a foreign origin refused');
+ok((await sub({ email: 'x@example.org' }, env)).status === 503, 'no KV binding: 503');
+ok((await (await worker.fetch(new Request('https://x.workers.dev/'), kvEnv)).json()).mailing_list === true, 'status reports the mailing list');
