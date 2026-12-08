@@ -38,7 +38,7 @@ institution optional, a honeypot field for bots, same origin check and rate limi
 npx wrangler kv namespace create sem-view-subscribers
 ```
 
-Uncomment the `[[kv_namespaces]]` block at the end of `wrangler.toml`, paste the id it printed, and `npx wrangler deploy`.
+Put the id it prints in the `[[kv_namespaces]]` block at the end of `wrangler.toml` (keep `binding = "SUBSCRIBERS"`) and `npx wrangler deploy` from this folder. (Done: the id of `sem-view-subscribers` is already there.)
 The status page (`GET /`) then shows `"mailing_list": true`; until then `/subscribe` answers 503.
 
 Export the list as CSV (it holds personal data: keep it private; `subscribers*.csv` is git-ignored):
