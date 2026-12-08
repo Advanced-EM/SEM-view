@@ -15,11 +15,11 @@ export const SHARE = {
 // fallback when it is taken.
 export const AGENT = { urls: ['ws://127.0.0.1:8792', 'ws://127.0.0.1:8793'] };
 
-// the top-left buttons: "Buy me a coffee" (hidden while empty) and "Subscribe for news", which posts to the
-// TEM-view collector's mailing list (one list for both exhibits; addresses stay private in its Cloudflare KV)
+// the top-left buttons: "Buy me a coffee" (hidden while empty) and "Subscribe for news", which posts to SEM-view's
+// own mailing list on the SEM-view collector (addresses stay private in its Cloudflare KV; hf/worker/README.md)
 export const SUPPORT = {
   coffee: 'https://buymeacoffee.com/rmsreis',
-  subscribe: 'https://tem-view-collector.tem-view.workers.dev/subscribe',
+  subscribe: 'https://sem-view-collector.tem-view.workers.dev/subscribe',
 };
 
 // the sibling exhibit, and the physical Console that drives both (same USB protocol)

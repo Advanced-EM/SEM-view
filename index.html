@@ -8,38 +8,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612071832">
+<link rel="stylesheet" href="css/style.css?v=202612071928">
 <script type="importmap">
 {
  "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-  "./js/acquire.js": "./js/acquire.js?v=202612071832",
-  "./js/agent.js": "./js/agent.js?v=202612071832",
-  "./js/analyze.js": "./js/analyze.js?v=202612071832",
-  "./js/calibrate.js": "./js/calibrate.js?v=202612071832",
-  "./js/calibui.js": "./js/calibui.js?v=202612071832",
-  "./js/components.js": "./js/components.js?v=202612071832",
-  "./js/config.js": "./js/config.js?v=202612071832",
-  "./js/explain.js": "./js/explain.js?v=202612071832",
-  "./js/export.js": "./js/export.js?v=202612071832",
-  "./js/ide.js": "./js/ide.js?v=202612071832",
-  "./js/main.js": "./js/main.js?v=202612071832",
-  "./js/megalibrary.js": "./js/megalibrary.js?v=202612071832",
-  "./js/npy.js": "./js/npy.js?v=202612071832",
-  "./js/ops.js": "./js/ops.js?v=202612071832",
-  "./js/panel.js": "./js/panel.js?v=202612071832",
-  "./js/physics.js": "./js/physics.js?v=202612071832",
-  "./js/profile.js": "./js/profile.js?v=202612071832",
-  "./js/render2d.js": "./js/render2d.js?v=202612071832",
-  "./js/scenarios.js": "./js/scenarios.js?v=202612071832",
-  "./js/scene3d.js": "./js/scene3d.js?v=202612071832",
-  "./js/scripting.js": "./js/scripting.js?v=202612071832",
-  "./js/sim.js": "./js/sim.js?v=202612071832",
-  "./js/state.js": "./js/state.js?v=202612071832",
-  "./js/telemetry.js": "./js/telemetry.js?v=202612071832",
-  "./js/voice.js": "./js/voice.js?v=202612071832",
-  "./js/vpanel.js": "./js/vpanel.js?v=202612071832"
+  "./js/acquire.js": "./js/acquire.js?v=202612071928",
+  "./js/agent.js": "./js/agent.js?v=202612071928",
+  "./js/analyze.js": "./js/analyze.js?v=202612071928",
+  "./js/calibrate.js": "./js/calibrate.js?v=202612071928",
+  "./js/calibui.js": "./js/calibui.js?v=202612071928",
+  "./js/components.js": "./js/components.js?v=202612071928",
+  "./js/config.js": "./js/config.js?v=202612071928",
+  "./js/explain.js": "./js/explain.js?v=202612071928",
+  "./js/export.js": "./js/export.js?v=202612071928",
+  "./js/ide.js": "./js/ide.js?v=202612071928",
+  "./js/main.js": "./js/main.js?v=202612071928",
+  "./js/megalibrary.js": "./js/megalibrary.js?v=202612071928",
+  "./js/npy.js": "./js/npy.js?v=202612071928",
+  "./js/ops.js": "./js/ops.js?v=202612071928",
+  "./js/panel.js": "./js/panel.js?v=202612071928",
+  "./js/physics.js": "./js/physics.js?v=202612071928",
+  "./js/profile.js": "./js/profile.js?v=202612071928",
+  "./js/render2d.js": "./js/render2d.js?v=202612071928",
+  "./js/scenarios.js": "./js/scenarios.js?v=202612071928",
+  "./js/scene3d.js": "./js/scene3d.js?v=202612071928",
+  "./js/scripting.js": "./js/scripting.js?v=202612071928",
+  "./js/sim.js": "./js/sim.js?v=202612071928",
+  "./js/state.js": "./js/state.js?v=202612071928",
+  "./js/telemetry.js": "./js/telemetry.js?v=202612071928",
+  "./js/voice.js": "./js/voice.js?v=202612071928",
+  "./js/vpanel.js": "./js/vpanel.js?v=202612071928"
  }
 }
 </script>
@@ -57,7 +57,7 @@
 
 <nav class="modes" aria-label="Operating mode"></nav>
 <div id="tourCap" class="tourcap" hidden></div>
-<div id="newsModal" class="modal" hidden><div class="card"><button class="close" aria-label="Close">×</button><p class="eyebrow">News</p><h2>Follow <em>SEM-view &amp; TEM-view</em></h2><div id="newsBody"></div></div></div>
+<div id="newsModal" class="modal" hidden><div class="card"><button class="close" aria-label="Close">×</button><p class="eyebrow">News</p><h2>Follow <em>SEM-view</em></h2><div id="newsBody"></div></div></div>
 <aside id="comp" class="card comp" hidden><button class="close" aria-label="Close">×</button><button class="speak" id="compSpeak" title="Listen" aria-label="Listen to this component"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a8 8 0 0 1 0 11"/></svg></button><div class="compBody"></div></aside>
 
 <section class="card explain">
@@ -140,6 +140,6 @@
 <input id="fileReplay" type="file" accept=".json,application/json" hidden>
 <input id="fileSession" type="file" accept=".json,application/json" hidden>
 
-<script type="module" src="js/main.js?v=202612071832"></script>
+<script type="module" src="js/main.js?v=202612071928"></script>
 </body>
 </html>

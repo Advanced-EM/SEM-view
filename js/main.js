@@ -778,9 +778,9 @@ function fold(side, on = !document.body.classList.contains(`fold${side}`)) {
   store(`sem-fold${side}`, on ? '1' : '0');
   resize();
 }
-// news: the shared TEM-view / SEM-view mailing list
+// news: SEM-view's own mailing list (SUPPORT.subscribe)
 function openNews() {
-  $('#newsBody').innerHTML = `<p>New techniques, training tasks and the Console, for SEM-view and TEM-view: get an email when they ship.</p>
+  $('#newsBody').innerHTML = `<p>New techniques, training tasks and alignment guides for SEM-view: get an email when they ship.</p>
     ${SUPPORT.subscribe ? `<form id="newsForm" class="newsform" novalidate>
       <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Email<input type="email" name="email" placeholder="you@example.org" autocomplete="email" required></label>
@@ -788,7 +788,7 @@ function openNews() {
       <fieldset><legend>I am a</legend>${['student', 'staff', 'faculty', 'hobbyist'].map((r) => `<label class="role"><input type="radio" name="role" value="${r}" required>${r[0].toUpperCase() + r.slice(1)}</label>`).join('')}</fieldset>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
       <button class="btn primary" type="submit">Subscribe</button>
-    </form><p class="muted" id="newsMsg">Only used for SEM-view and TEM-view news, a few emails a year. Reply to any of them to unsubscribe.</p>` : ''}
+    </form><p class="muted" id="newsMsg">Only used for SEM-view news, a few emails a year. Reply to any of them to unsubscribe.</p>` : ''}
     <p class="muted">Or follow the release notes on <a href="${LINKS.repo}/releases" target="_blank" rel="noopener">GitHub</a>.</p>`;
   $('#newsModal').hidden = false;
   const f = $('#newsForm');

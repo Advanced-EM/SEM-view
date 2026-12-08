@@ -10,3 +10,5 @@ sessions/
 *.egg-info/
 __pycache__/
 .pytest_cache/
+# exported mailing list (personal data)
+subscribers*.csv
