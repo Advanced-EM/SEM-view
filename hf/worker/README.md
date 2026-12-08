@@ -35,7 +35,7 @@ own list, separate from TEM-view's: one record per address in the `SUBSCRIBERS` 
 institution optional, a honeypot field for bots, same origin check and rate limit as `/submit`). Set it up once:
 
 ```bash
-npx wrangler kv namespace create SUBSCRIBERS
+npx wrangler kv namespace create sem-view-subscribers
 ```
 
 Uncomment the `[[kv_namespaces]]` block at the end of `wrangler.toml`, paste the id it printed, and `npx wrangler deploy`.

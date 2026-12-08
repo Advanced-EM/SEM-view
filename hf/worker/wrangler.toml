@@ -16,8 +16,8 @@ namespace_id = "1002" # its own limit, separate from the TEM-view collector (100
   limit = 10
   period = 60
 
-# SEM-view's own news mailing list (POST /subscribe), separate from TEM-view's. Create the namespace once with
-#   npx wrangler kv namespace create SUBSCRIBERS
+# SEM-view's own news mailing list (POST /subscribe), separate from TEM-view's SUBSCRIBERS namespace. Create it once with
+#   npx wrangler kv namespace create sem-view-subscribers
 # then uncomment these lines, paste the id it prints, and deploy. Without the binding /subscribe answers 503.
 # [[kv_namespaces]]
 # binding = "SUBSCRIBERS"
